@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GE Digital - Accelerating Energy Transformation</title>
+    <style>
+        :root {
+            --color-primary: #0891b2;
+            --color-primary-dark: #0e7490;
+            --color-secondary: #10b981;
+            --color-dark: #0f172a;
+            --color-dark-light: #1e293b;
+            --color-text: #f8fafc;
+            --color-text-muted: #cbd5e1;
+            --color-accent: #06b6d4;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--color-dark);
+            color: var(--color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            z-index: -1;
+        }
+
+        .hero-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(8, 145, 178, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(8, 145, 178, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(50px); }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            max-width: 800px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(8, 145, 178, 0.2);
+            border: 1px solid rgba(8, 145, 178, 0.3);
+            border-radius: 50px;
+            color: var(--color-accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff, #0891b2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--color-text-muted);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(8, 145, 178, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--color-primary);
+            color: var(--color-text);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(8, 145, 178, 0.1);
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 4rem 2rem;
+            background: var(--color-dark-light);
+        }
+
+        .stats-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(8, 145, 178, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(8, 145, 178, 0.2);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-primary);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Solutions Section */
+        .solutions {
+            padding: 6rem 2rem;
+            background: var(--color-dark);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-tag {
+            color: var(--color-accent);
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+        }
+
+        .solutions-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .solution-card {
+            background: var(--color-dark-light);
+            border-radius: 16px;
+            padding: 2.5rem;
+            border: 1px solid rgba(8, 145, 178, 0.2);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .solution-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .solution-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .solution-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-primary);
+            box-shadow: 0 20px 40px rgba(8, 145, 178, 0.2);
+        }
+
+        .solution-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(8, 145, 178, 0.2), rgba(16, 185, 129, 0.2));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .solution-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--color-text);
+        }
+
+        .solution-card p {
+            color: var(--color-text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .solution-features {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .solution-features li {
+            padding: 0.6rem 0;
+            color: var(--color-text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .solution-features li::before {
+            content: '✓';
+            color: var(--color-secondary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Impact Section */
+        .impact {
+            padding: 6rem 2rem;
+            background: var(--color-dark-light);
+        }
+
+        .impact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .impact-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .impact-content p {
+            color: var(--color-text-muted);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .impact-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .metric {
+            padding: 1.5rem;
+            background: rgba(8, 145, 178, 0.05);
+            border-radius: 10px;
+            border-left: 4px solid var(--color-secondary);
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        .impact-visual {
+            position: relative;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(8, 145, 178, 0.1), rgba(16, 185, 129, 0.1));
+            border-radius: 16px;
+            border: 1px solid rgba(8, 145, 178, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .visual-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .circle-1 {
+            width: 150px;
+            height: 150px;
+            border-color: var(--color-primary);
+            animation-delay: 0s;
+        }
+
+        .circle-2 {
+            width: 250px;
+            height: 250px;
+            border-color: var(--color-secondary);
+            animation-delay: 0.5s;
+        }
+
+        .circle-3 {
+            width: 350px;
+            height: 350px;
+            border-color: var(--color-accent);
+            animation-delay: 1s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.6; }
+        }
+
+        /* Clients Section */
+        .clients {
+            padding: 6rem 2rem;
+            background: var(--color-dark);
+        }
+
+        .clients-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .client-logo {
+            background: var(--color-dark-light);
+            padding: 2rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(8, 145, 178, 0.2);
+            transition: var(--transition);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--color-text-muted);
+            text-align: center;
+        }
+
+        .client-logo:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-5px);
+            color: var(--color-text);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--color-primary-dark), var(--color-dark-light));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: var(--color-text-muted);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--color-dark);
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid rgba(8, 145, 178, 0.2);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--color-text);
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--color-accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(8, 145, 178, 0.2);
+            color: var(--color-text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .impact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .solutions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">GE</div>
+                <span>Digital</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#impact">Impact</a></li>
+                <li><a href="#clients">Clients</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="hero-tag">Powering the Future of Energy</span>
+                <h1>Accelerating Electrification & Decarbonization</h1>
+                <p>GE Digital delivers enterprise software solutions that transform how the world creates, orchestrates, and consumes energy. Deployed across the largest utilities and industrial companies globally.</p>
+                <div class="cta-buttons">
+                    <a href="#solutions" class="btn btn-primary">Explore Solutions</a>
+                    <a href="#contact" class="btn btn-secondary">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-card fade-in">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Enterprise Deployments</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number">40%</div>
+                <div class="stat-label">Emissions Reduction</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number">180+</div>
+                <div class="stat-label">Countries Served</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number">99.9%</div>
+                <div class="stat-label">System Uptime</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="solutions" id="solutions">
+        <div class="section-header fade-in">
+            <div class="section-tag">Our Solutions</div>
+            <h2 class="section-title">Comprehensive Software for Energy Transformation</h2>
+            <p class="section-description">From power generation to grid orchestration to energy consumption, our software suite drives efficiency, sustainability, and reliability across the entire energy ecosystem.</p>
+        </div>
+        <div class="solutions-grid">
+            <div class="solution-card fade-in">
+                <div class="solution-icon">⚡</div>
+                <h3>GridOS® Platform</h3>
+                <p>Advanced grid orchestration software that enables utilities to modernize infrastructure, integrate renewables, and optimize energy distribution in real-time.</p>
+                <ul class="solution-features">
+                    <li>Real-time grid management</li>
+                    <li>Renewable energy integration</li>
+                    <li>Predictive analytics & AI</li>
+                    <li>Data fabric architecture</li>
+                </ul>
+            </div>
+            <div class="solution-card fade-in">
+                <div class="solution-icon">🌱</div>
+                <h3>CERius™ Carbon Management</h3>
+                <p>Emissions management software that helps energy companies measure, manage, and operationalize decarbonization strategies with precision.</p>
+                <ul class="solution-features">
+                    <li>Real-time emissions tracking</li>
+                    <li>Digital twin technology</li>
+                    <li>33% improved accuracy</li>
+                    <li>Compliance reporting</li>
+                </ul>
+            </div>
+            <div class="solution-card fade-in">
+                <div class="solution-icon">🔧</div>
+                <h3>Asset Performance Management</h3>
+                <p>Industrial IoT software that optimizes asset lifecycle management, reduces downtime, and improves operational efficiency across enterprises.</p>
+                <ul class="solution-features">
+                    <li>Predictive maintenance</li>
+                    <li>AI-driven insights</li>
+                    <li>Remote monitoring</li>
+                    <li>Performance optimization</li>
+                </ul>
+            </div>
+            <div class="solution-card fade-in">
+                <div class="solution-icon">🔋</div>
+                <h3>Fleet Orchestration</h3>
+                <p>Software designed to help power utilities accelerate carbon reduction targets while maintaining reliable energy delivery to meet growing demand.</p>
+                <ul class="solution-features">
+                    <li>Multi-asset optimization</li>
+                    <li>Carbon reduction planning</li>
+                    <li>Demand response management</li>
+                    <li>Energy storage integration</li>
+                </ul>
+            </div>
+            <div class="solution-card fade-in">
+                <div class="solution-icon">📊</div>
+                <h3>Operations Performance Management</h3>
+                <p>End-to-end operational software that bridges productivity from individual assets to entire operations, driving measurable business outcomes.</p>
+                <ul class="solution-features">
+                    <li>Real-time operations visibility</li>
+                    <li>KPI tracking & analytics</li>
+                    <li>Process optimization</li>
+                    <li>Cross-functional collaboration</li>
+                </ul>
+            </div>
+            <div class="solution-card fade-in">
+                <div class="solution-icon">☁️</div>
+                <h3>Predix Platform</h3>
+                <p>Industrial IoT platform enabling edge-to-cloud computing, connecting software, apps, and analytics to transform industrial operations.</p>
+                <ul class="solution-features">
+                    <li>Edge computing capabilities</li>
+                    <li>Cloud-native architecture</li>
+                    <li>Industrial app development</li>
+                    <li>Secure data management</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact" id="impact">
+        <div class="impact-container">
+            <div class="impact-content fade-in">
+                <div class="section-tag">Real-World Impact</div>
+                <h2>Transforming Energy for a Sustainable Future</h2>
+                <p>Our software solutions are deployed across the world's largest utilities and industrial companies, driving measurable results in efficiency, sustainability, and reliability. We're helping build the intelligent, zero-carbon grid of the future.</p>
+                <div class="impact-metrics">
+                    <div class="metric">
+                        <div class="metric-value">25%</div>
+                        <div class="metric-label">Fuel Consumption Reduction</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">15M+</div>
+                        <div class="metric-label">Tons CO₂ Prevented</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">98%</div>
+                        <div class="metric-label">Customer Satisfaction</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">$2B+</div>
+                        <div class="metric-label">Cost Savings Generated</div>
+                    </div>
+                </div>
+            </div>
+            <div class="impact-visual fade-in">
+                <div class="visual-circle circle-1"></div>
+                <div class="visual-circle circle-2"></div>
+                <div class="visual-circle circle-3"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section class="clients" id="clients">
+        <div class="clients-container">
+            <div class="section-header fade-in">
+                <div class="section-tag">Trusted Worldwide</div>
+                <h2 class="section-title">Powering the World's Largest Energy Companies</h2>
+                <p class="section-description">From Fortune 500 utilities to leading industrial manufacturers, our software solutions are deployed across the most critical energy infrastructure globally.</p>
+            </div>
+            <div class="clients-grid">
+                <div class="client-logo fade-in">Duke Energy</div>
+                <div class="client-logo fade-in">Exelon</div>
+                <div class="client-logo fade-in">National Grid</div>
+                <div class="client-logo fade-in">Southern Company</div>
+                <div class="client-logo fade-in">BP Energy</div>
+                <div class="client-logo fade-in">Shell</div>
+                <div class="client-logo fade-in">NextEra Energy</div>
+                <div class="client-logo fade-in">AES Corporation</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="cta-content fade-in">
+            <h2>Ready to Transform Your Energy Operations?</h2>
+            <p>Join hundreds of leading energy companies using GE Digital software to accelerate electrification, reduce emissions, and build a sustainable energy future.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-primary">Schedule a Demo</a>
+                <a href="#" class="btn btn-secondary">Download Whitepaper</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Products</h3>
+                <ul>
+                    <li><a href="#">GridOS Platform</a></li>
+                    <li><a href="#">CERius Carbon Management</a></li>
+                    <li><a href="#">Asset Performance Management</a></li>
+                    <li><a href="#">Predix Platform</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Solutions</h3>
+                <ul>
+                    <li><a href="#">Electrification</a></li>
+                    <li><a href="#">Decarbonization</a></li>
+                    <li><a href="#">Grid Modernization</a></li>
+                    <li><a href="#">Industrial IoT</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">News</a></li>
+                    <li><a href="#">Leadership</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Case Studies</a></li>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 GE Digital. Part of GE Vernova. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar background on scroll
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(15, 23, 42, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(15, 23, 42, 0.95)';
+            }
+        });
+
+        // Counter animation for stats
+        const animateCounter = (element, target) => {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + (element.textContent.includes('%') ? '%' : '+');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + (element.textContent.includes('%') ? '%' : '+');
+                }
+            }, 20);
+        };
+
+        // Trigger counter animation when stats section is visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const numbers = entry.target.querySelectorAll('.stat-number');
+                    numbers.forEach(num => {
+                        const target = parseInt(num.textContent);
+                        if (!isNaN(target)) {
+                            animateCounter(num, target);
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+    </script>
+</body>
+</html>
